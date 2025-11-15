@@ -1,0 +1,230 @@
+/* --- Variables CSS (Colores Profesionales) --- */
+:root {
+    --primary-color: #004080; /* Azul Marino Profundo */
+    --secondary-color: #6c757d; /* Gris para detalles */
+    --text-color: #343a40; /* Texto principal oscuro */
+    --background-light: #f8f9fa;
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Arial', sans-serif; 
+    line-height: 1.6;
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    background-color: var(--background-light);
+}
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px; 
+}
+
+/* --- Encabezado --- */
+header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.foto-perfil {
+    width: 120px; 
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 4px solid var(--primary-color); 
+}
+
+h1 {
+    font-size: 2.2em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    font-weight: 600; 
+    margin-top: 0;
+}
+
+/* --- Secciones y Títulos --- */
+h3 {
+    font-size: 1.4em;
+    color: var(--primary-color);
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px; 
+}
+
+h4 {
+    font-size: 1.05em;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.periodo {
+    font-style: italic;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* --- Lista de Logros (Experiencia) --- */
+ul {
+    list-style-type: none; 
+    padding-left: 0;
+    margin-top: 5px;
+}
+
+ul li {
+    padding-left: 1.5em; 
+    position: relative;
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+ul li::before {
+    content: "▹"; /* Estilo de viñeta moderno */
+    color: var(--primary-color); 
+    font-weight: bold; 
+    display: inline-block; 
+    position: absolute;
+    left: 0; 
+}
+
+/* --- Links de Contacto --- */
+.links-externos a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.links-externos a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.separador {
+    margin: 0 10px;
+    color: #ddd;
+}
+
+/* --- Estilos de Habilidades (Barras de Progreso) --- */
+.habilidad-item {
+    margin-bottom: 15px;
+}
+
+.habilidad-item p {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+}
+
+.barra-progreso-fondo {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 15px;
+}
+
+.barra-progreso {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 1s ease-in-out; /* Animación de la barra */
+}
+
+/* --- Multimedia (Imágenes y Video) --- */
+.media-gallery {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px;
+    margin-top: 15px;
+    align-items: flex-start; 
+}
+
+.imagen-proyecto {
+    width: calc(50% - 10px); /* 2 imágenes por fila en escritorio */
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.imagen-proyecto:hover {
+    transform: scale(1.02); 
+}
+
+.video-container {
+    width: 100%; 
+    position: relative;
+    height: 0;
+    padding-bottom: 56.25%; 
+    margin-top: 15px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+}
+
+
+/* --- Estilos para Modo Oscuro (Dark Mode) --- */
+.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+.dark-mode main {
+    background-color: #1e1e1e;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+.dark-mode h1, .dark-mode h3, .dark-mode a {
+    color: #8cafff; /* Azul más claro para contraste */
+}
+.dark-mode header {
+    border-bottom-color: #8cafff;
+}
+.dark-mode .periodo, .dark-mode h2 {
+    color: #b0b0b0;
+}
+.dark-mode ul li::before {
+    color: #8cafff;
+}
+.dark-mode .barra-progreso {
+    background-color: #8cafff; /* Cambia el color de la barra en modo oscuro */
+}
+
+/* --- Media Queries (Responsividad Móvil) --- */
+@media (max-width: 768px) {
+    main {
+        padding: 20px 15px;
+    }
+    .media-gallery {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .imagen-proyecto {
+        width: 100%; 
+        margin: 0;
+    }
+    .links-externos a {
+        display: block;
+        margin: 5px 0;
+    }
+    .separador {
+        display: none;
+    }
+}
